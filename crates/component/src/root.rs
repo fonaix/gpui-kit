@@ -355,13 +355,18 @@ impl WindowState {
             sheet.selection_scope = active_sheet.selection_scope;
 
             let size = sheet.size;
-
-            return Some(
+            let input = if sheet.has_overlay() {
+                gpui::NativeOverlayInput::Modal
+            } else {
+                gpui::NativeOverlayInput::Region
+            };
+            return Some(gpui::native_overlay(
                 div()
                     .relative()
                     .child(sheet)
                     .on_prepaint(move |_, _, cx| root.update(cx, |r, _| r.sheet_size = Some(size))),
-            );
+                input,
+            ));
         }
 
         None
@@ -1108,10 +1113,7 @@ impl RenderOnce for WindowStateLayers {
             .absolute()
             .inset_0()
             .debug_selector(|| "root-layers".to_string())
-            .children(
-                WindowState::sheet_layer(root.clone(), window, cx)
-                    .map(|layer| gpui::native_overlay(layer, gpui::NativeOverlayInput::Modal)),
-            )
+            .children(WindowState::sheet_layer(root.clone(), window, cx))
             .children(
                 WindowState::dialog_layer(&root, window, cx)
                     .map(|layer| gpui::native_overlay(layer, dialog_input)),
@@ -1316,6 +1318,31 @@ mod tests {
             self.0.set(Some(state.entity_id()));
             div()
         }
+    }
+
+    #[gpui::test]
+    fn tracked_dialog_lifetime_follows_close_by_id(cx: &mut TestAppContext) {
+        cx.update(crate::init);
+        cx.update(|cx| {
+            crate::Theme::update(cx, |theme| theme.motion.duration_normal = Duration::ZERO)
+        });
+        let base = cx.update(|cx| cx.focus_handle());
+        let (_, cx) = cx.add_window_view(move |window, cx| {
+            let view = cx.new(|_| FocusHost { base });
+            crate::Root::new(view, window, cx)
+        });
+        let first = cx.update(|window, cx| window.open_tracked_dialog(cx, |dialog, _, _| dialog));
+        let second = cx.update(|window, cx| window.open_tracked_dialog(cx, |dialog, _, _| dialog));
+        settle(cx);
+        assert!(first.is_active());
+        assert!(second.is_active());
+        cx.update(|window, cx| window.close_dialog_by_id(first.id, cx));
+        settle(cx);
+        assert!(!first.is_active());
+        assert!(second.is_active());
+        cx.update(|window, cx| window.close_dialog(cx));
+        settle(cx);
+        assert!(!second.is_active());
     }
 
     /// Two dialogs over a base element. Closing the buried one keeps focus on the top
