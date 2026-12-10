@@ -117,6 +117,7 @@ gpui-fast = { workspace = true, features = ["test-support", "windows-manifest-pr
 jiff = "1.0"
 lsp-types.workspace = true
 serde_json.workspace = true
+raw-window-handle.workspace = true
 
 [target.'cfg(target_os = "macos")'.dev-dependencies]
 objc2 = "0.6"
@@ -129,6 +130,10 @@ required-features = ["driver"]
 [[example]]
 name = "data_table_workflows"
 required-features = ["component", "assets"]
+
+
+[target.'cfg(target_os = "windows")'.dev-dependencies]
+windows = { workspace = true, features = ["Win32_UI_WindowsAndMessaging"] }
 
 [[test]]
 name = "ui"
@@ -162,3 +167,10 @@ name = "driver_native"
 test = false
 harness = false
 required-features = ["driver", "component", "assets"]
+
+[[test]]
+name = "native_popup_menu"
+# Exercises Windows maximize/restore bounds; requires a desktop session.
+test = false
+harness = false
+required-features = ["test-support", "component"]
