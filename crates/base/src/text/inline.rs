@@ -676,6 +676,13 @@ impl PaintedSelectionLayout {
         }
     }
 
+    fn position_for_index(&self, index: usize) -> Option<Point<Pixels>> {
+        if index > self.len {
+            return None;
+        }
+        caret::whole_position_for_caret(self, super::editor_host::Caret::new(index))
+    }
+
     fn rows_extent(&self) -> (Pixels, Pixels) {
         rows_extent_for_lines(
             &self.lines,
