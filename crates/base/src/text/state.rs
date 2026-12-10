@@ -23,7 +23,9 @@ use crate::{
     async_util::{Receiver, Sender, unbounded},
     input::{self, SelectAll, a11y_text::A11yTextRuns},
     text::{
-    CodeBlockActionsFn, CodeBlockHighlighterFn, LinkClickHandlerFn, LinkFn, MarkdownExtensions, RangeHighlight, RangeHighlightError, RenderedText, SourceHit, TableActionsFn, TaskToggleHandlerFn, TextViewStyle, CodeBlockPresentationFn,
+        CodeBlockActionsFn, CodeBlockHighlighterFn, CodeBlockPresentationFn, LinkClickHandlerFn,
+        LinkFn, MarkdownExtensions, RangeHighlight, RangeHighlightError, RenderedText, SourceHit,
+        TableActionsFn, TaskToggleHandlerFn, TextViewStyle,
         document::ParsedDocument,
         editor_host::CaretAffinity,
         format, hit_test,
