@@ -1,61 +1,42 @@
 #!/usr/bin/env bun
-/**
- * Keep the official runtime family and the snapshot compatibility family
- * separately aligned. Published Kit manifests carry these exact requirements.
- * Run: bun script/check-gpui-pin.ts [path/to/Cargo.toml]
- */
+/** Check the exact standalone GPUI family or one coherent NyaTerm fork revision. */
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const manifestPath = process.argv[2] ?? join(resolve(import.meta.dir, ".."), "Cargo.toml");
 const manifest = Bun.TOML.parse(readFileSync(manifestPath, "utf8")) as {
-  workspace?: { dependencies?: Record<string, string | { package?: string; version?: string }> };
+  workspace?: { dependencies?: Record<string, string | { package?: string; version?: string; git?: string; rev?: string }> };
 };
 const deps = Object.entries(manifest.workspace?.dependencies ?? {}).map(([alias, spec]) =>
-  typeof spec === "string"
-    ? { alias, pkg: alias, version: spec }
-    : { alias, pkg: spec.package ?? alias, version: spec.version },
+  typeof spec === "string" ? { pkg: alias, version: spec, git: undefined, rev: undefined }
+    : { pkg: spec.package ?? alias, version: spec.version, git: spec.git, rev: spec.rev },
 );
-
-const official = [
-  "gpui",
-  "gpui_platform",
-  "gpui_platform_apple",
-  "gpui_platform_web",
-  "gpui_sum_tree",
-  "gpui_http_client",
-];
-const requiredSnapshots = ["gpui-pre-macros", "gpui-pre-reqwest-client", "gpui-pre-http-client"];
+const required = ["gpui", "gpui_platform", "gpui_platform_apple", "gpui_platform_web", "gpui-macros", "gpui_sum_tree"];
 const errors: string[] = [];
-
-for (const pkg of [...official, ...requiredSnapshots]) {
-  if (!deps.some((dep) => dep.pkg === pkg)) errors.push(`missing the exact pin for ${pkg}`);
+const family = deps.filter(dep => required.includes(dep.pkg));
+for (const pkg of required) {
+  if (!family.some(dep => dep.pkg === pkg)) errors.push(`missing GPUI family member ${pkg}`);
 }
-
-function checkFamily(label: string, members: typeof deps) {
-  const versions = new Set<string>();
-  for (const { alias, pkg, version } of members) {
-    if (version === undefined || !/^=\d+\.\d+\.\d+$/.test(version)) {
-      errors.push(`${alias} must pin ${pkg} to an exact =x.y.z release`);
-    } else if (pkg !== "gpui-pre-reqwest") {
-      // The separately published reqwest fork has its own version line.
-      versions.add(version);
+const fork = family.some(dep => dep.git !== undefined);
+if (fork) {
+  const revisions = new Set(family.map(dep => dep.rev));
+  for (const dep of family) {
+    if (dep.git !== "https://github.com/nyakang/gpui" || !/^[0-9a-f]{40}$/.test(dep.rev ?? "")) {
+      errors.push(`${dep.pkg} must pin a full revision of nyakang/gpui`);
     }
   }
-  if (versions.size > 1) {
-    errors.push(`${label} pins disagree: ${[...versions].join(", ")}`);
+  if (revisions.size !== 1) errors.push("GPUI fork revisions disagree");
+} else {
+  for (const dep of family) {
+    if (!/^=\d+\.\d+\.\d+$/.test(dep.version ?? "")) errors.push(`${dep.pkg} must use an exact version`);
   }
+  if (new Set(family.map(dep => dep.version)).size !== 1) errors.push("official GPUI versions disagree");
 }
-
-checkFamily("Official GPUI", deps.filter((dep) => official.includes(dep.pkg)));
-checkFamily("Snapshot compatibility", deps.filter((dep) => dep.pkg.startsWith("gpui-pre")));
-
-for (const pkg of ["gpui-pre", "gpui-pre-platform", "gpui-pre-apple", "gpui-pre-web"]) {
-  if (deps.some((dep) => dep.pkg === pkg)) errors.push(`legacy GPUI runtime pin: ${pkg}`);
+for (const dep of deps) {
+  if (dep.pkg.startsWith("gpui-pre")) errors.push(`obsolete snapshot dependency: ${dep.pkg}`);
 }
-
-if (errors.length > 0) {
+if (errors.length) {
   for (const error of errors) console.error(`::error file=Cargo.toml::${error}`);
   process.exit(1);
 }
-console.log("Cargo.toml pins the official GPUI and snapshot compatibility families exactly");
+console.log("GPUI dependencies form one coherent standalone family");
