@@ -1484,7 +1484,6 @@ impl PopupMenu {
 
         let selected = self.selected_index == Some(ix);
         const EDGE_PADDING: Pixels = px(4.);
-        const INNER_PADDING: Rems = rems(0.5);
         let is_submenu = matches!(item, PopupMenuItem::Submenu { .. });
 
         let item_height = options.layout.row_height;
@@ -1625,7 +1624,7 @@ impl PopupMenu {
                 .children(Self::render_icon(
                     has_left_icon,
                     is_left_check,
-                    icon.clone(),
+                    icon,
                     options.layout,
                     window,
                     cx,
@@ -1928,13 +1927,11 @@ impl Render for PopupMenu {
 
         v_flex()
             .id("popup-menu")
-            .test_support()
             .role(Role::Menu)
             .when_some(self.accessibility_label.clone(), |this, label| {
                 this.aria_label(label)
             })
             .key_context(CONTEXT)
-            .track_focus(&self.focus_handle)
             .on_action(cx.listener(Self::select_up))
             .on_action(cx.listener(Self::select_down))
             .on_action(cx.listener(Self::select_left))
@@ -1995,6 +1992,8 @@ impl Render for PopupMenu {
             .when(self.scrollable, |this| {
                 this.vertical_scrollbar(&self.scroll_handle)
             })
+            .test_support()
+            .track_focus(&self.focus_handle)
     }
 }
 
