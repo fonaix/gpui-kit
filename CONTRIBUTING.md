@@ -18,7 +18,7 @@ Extensions that can be implemented on top of GPUI without modifying it are welco
 
 The default runtime uses exact, matching releases from [standalone GPUI](https://github.com/zed-industries/gpui). Keep the existing `gpui-pre` feature name for compatibility; it now selects the official runtime. Use Rust 1.100 or newer for this dependency generation.
 
-The snapshot proc macros remain a compatibility layer so Kit-only consumers do not need new imports or crate aliases. A separate unpublished adapter connects the native examples to the existing HTTP transport. Neither compatibility layer uses the old GPUI runtime. Keep their snapshot versions aligned as a separate family.
+The default backend uses the official GPUI macros. Kit-only consumers must declare `extern crate gpui_kit as gpui;` for those expansions. Native examples use the ordinary reqwest client adapter. This NyaTerm branch pins the complete standalone GPUI family to one `nyakang/gpui` revision; run `bun script/check-gpui-pin.ts` after changing it.
 
 When updating, upgrade the official pins together, update Cargo.lock, run both backend lanes, and check the isolated consumer under `tests/fixtures/kit-only`. The exact-pin guard checks both families. Adapt Kit to official GPUI rather than forking the runtime.
 
@@ -269,7 +269,7 @@ Use `samply record` command to start rust development, and do some operations in
 
 When we are ready to release a new version, please follow the steps below:
 
-Before a release, verify the exact official GPUI family and Fast against the versions tested in CI. Separately verify the exact snapshot compatibility dependencies (the reqwest fork has its own version line). Update Cargo.lock along with the pins and repeat the Kit-only consumer check. Do not bump the compatibility libraries in isolation without checking the supported official runtime.
+Before a release, verify the complete GPUI family against the versions tested in CI. Update Cargo.lock along with the pins and repeat the Kit-only consumer check. NyaTerm validates the default standalone backend; its native-overlay extensions are not provided by GPUI Fast.
 
 Follow [API Compatibility](#api-compatibility). A patch release may change
 behavior, but must preserve source compatibility with the previous release,

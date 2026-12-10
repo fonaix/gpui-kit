@@ -317,10 +317,10 @@ The `Icon` element does not include SVG files by default. You need to:
 
 ## Release Requirements
 
-- Pin the official GPUI core, platform, web, sum tree and HTTP packages to
-  matching exact versions, and refresh Cargo.lock. Check Fast and the exact
-  snapshot macro/transport compatibility pins separately, including the
-  separately versioned reqwest fork.
+- Pin the standalone GPUI core, platform, web, macros and sum tree packages to
+  one full `nyakang/gpui` revision on this NyaTerm branch, and refresh Cargo.lock.
+  The default backend uses official macros, not snapshot compatibility packages.
+  Kit-only consumers must declare `extern crate gpui_kit as gpui;`.
 - Compile the default and `gpui-fast` configurations, and check public API
   compatibility against the previous release. Patch releases may include
   behavior changes, but must not require existing Rust consumers to change
