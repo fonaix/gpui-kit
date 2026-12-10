@@ -1,0 +1,61 @@
+# NyaTerm GPUI Kit fork
+
+Branch: `nyaterm`. This 0.13.0 series is based on PR
+<https://github.com/longbridge/gpui-kit/pull/4576> at the frozen head
+`ab4aa8c50092e916ad58b55089f4f0a432456869` (not an upstream release or merged PR).
+It replaces the 0.12.0 fork at
+`919d2467152b7a753873b3f480b50ead1d3f7ea8`, whose original upstream base was
+`10e7ceaf17ae2c9d93ae1e7b4f9ff7b869380c84`.
+The old published branch is retained at `backup/nyaterm-before-standalone-20261210`.
+
+## Runtime pin
+
+All six direct standalone GPUI dependencies (core, platform, Apple, web, macros
+and sum tree) pin `nyakang/gpui` revision
+`5a6716f0292612565c41d8bb8e47f0eb9b18d23e` on branch `nyaterm`.
+The default standalone dependency graph resolves the complete family from that
+revision without local patches. The full upstream workspace lock also retains
+optional Fast/development dependencies; those are not NyaTerm's runtime graph. The public `gpui-pre` feature name remains for
+compatibility; it now selects standalone GPUI. Official macros require a
+`gpui` crate name: Kit-only consumers use `extern crate gpui_kit as gpui;`.
+NyaTerm already directly depends on that same GPUI revision.
+
+## Retained patch contracts
+
+Concern-separated commits preserve viewport-hover scrollbars, current-window
+popup sizing/appearance, opt-in right-click capture, disabled controls, tab
+presentation, native overlays, notification stacking, tracked dialog lifetimes,
+number-input accessibility focus, selectable code blocks, atomic input edits,
+viewport observations and Markdown source navigation.
+
+Upstream `open_dialog` continues returning `DialogId`. NyaTerm's separate
+`open_tracked_dialog` returns a lifetime handle, invalidated through the shared
+close-by-ID, top-close and close-all paths. The new regression closes a buried
+tracked dialog by ID without deactivating the top dialog, then closes the top.
+The inline text geometry adapter uses upstream caret layout and validates the
+source offset. Upstream RTL chevrons and flex-shrink behavior are retained.
+
+Sheet native-input policy now follows `overlay(false)`: nonmodal sheets claim
+only regional input; modal sheets still block the backdrop. The existing
+upstream pointer regression catches a stale unconditional modal wrapper.
+
+The old notification-position/overflow patches (`2d31a15d`, `b8d7b5d6`) are
+superseded by upstream's in-flow first-line-height icon alignment. It preserves
+unclipped presentation without an absolute child. Historical notes live in
+[the 0.12 fork history](docs/nyaterm-012-history.md); their validation applies
+only to the historical baseline.
+
+## Validation
+
+Linux x86_64, Rust 1.100.1:
+
+- Base, Component and Kit default-backend `cargo check`: passed.
+- Base library tests: 2,072 passed. Component library tests: 1,016 passed; Kit library target has no unit tests. Includes the nonmodal sheet and tracked-dialog regressions.
+- `bun script/check-gpui-pin.ts`: passed (official-family stage and final fork pin).
+- Scoped rustfmt covers every fork-modified Rust file.
+
+The default standalone backend is the supported NyaTerm configuration. GPUI Fast
+remains optional upstream functionality; it does not provide NyaTerm native
+overlay extensions and is not claimed to pass this fork's native acceptance.
+Windows/macOS runtime behavior still requires native OS validation; the GPUI
+fork records platform cross checks and the fixtures to execute before release.
