@@ -416,6 +416,7 @@ pub(super) fn text_size_ranges(
 ///
 /// All text in TextView (including the CodeBlock) used this for text rendering.
 pub(super) struct Inline {
+    source_lines: Vec<(Range<usize>, Range<usize>)>,
     text: SharedString,
     links: Rc<Vec<(Range<usize>, LinkMark)>>,
     highlights: Vec<(Range<usize>, InlineHighlight)>,
@@ -920,6 +921,7 @@ impl Inline {
             .unwrap_or_default();
 
         Self {
+            source_lines: Vec::new(),
             links: Rc::new(links),
             highlights,
             text: text.clone(),
@@ -940,6 +942,11 @@ impl Inline {
             link_targets: Vec::new(),
             state,
         }
+    }
+
+    pub(super) fn source_lines(mut self, lines: Vec<(Range<usize>, Range<usize>)>) -> Self {
+        self.source_lines = lines;
+        self
     }
 
     /// Use the resolved style captured by a deferred parent layout.
@@ -1541,6 +1548,27 @@ impl Element for Inline {
         self.styled_text
             .prepaint(id, inspector_id, bounds, &mut (), window, cx);
         self.report_to_editor();
+        if !self.source_lines.is_empty() {
+            let layout = PaintedSelectionLayout::new(self.styled_text.layout());
+            for (source, rendered) in &self.source_lines {
+                if let Some(start) = layout.position_for_index(rendered.start)
+                    && let Some(last) = self.text[rendered.clone()]
+                        .char_indices()
+                        .last()
+                        .map(|(ix, _)| ix + rendered.start)
+                    && let Some(end) = layout.position_for_index(last)
+                {
+                    super::navigation::report_source_bounds(
+                        source.clone(),
+                        Bounds::new(
+                            point(bounds.left(), start.y),
+                            size(bounds.size.width, end.y - start.y + layout.line_height),
+                        ),
+                    );
+                }
+            }
+        }
+
         if let Some((ranges, geometry)) = &self.code_decoration_geometry {
             let layout = PaintedSelectionLayout::new(self.styled_text.layout());
             *geometry.borrow_mut() = ranges
