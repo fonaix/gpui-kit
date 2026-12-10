@@ -52,6 +52,9 @@ Linux x86_64, Rust 1.100.1:
 - Base, Component and Kit default-backend `cargo check`: passed.
 - Base library tests: 2,072 passed. Component library tests: 1,016 passed; Kit library target has no unit tests. Includes the nonmodal sheet and tracked-dialog regressions.
 - `bun script/check-gpui-pin.ts`: passed (official-family stage and final fork pin).
+- `cargo clippy -p gpui-base -p gpui-component -p gpui-kit --all-targets --features gpui-kit/test-support --locked`: passed against the published GPUI revision. Remove one redundant clone in an upstream virtual-list test for Rust 1.100 Clippy; the existing unused `enum-iterator` manifest warning remains.
+- `cargo test -p gpui-kit --test ui --features test-support --locked`: passed (profile edit/save interaction).
+- `cargo check --tests --manifest-path tests/fixtures/kit-only/Cargo.toml`: passed with the official macro alias and no direct GPUI dependency.
 - Scoped rustfmt covers every fork-modified Rust file.
 
 The default standalone backend is the supported NyaTerm configuration. GPUI Fast

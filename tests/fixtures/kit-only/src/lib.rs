@@ -1,3 +1,5 @@
+extern crate gpui_kit as gpui;
+
 use gpui_kit::{Action, App, IntoElement, ParentElement, RenderOnce, Window, div};
 
 #[derive(Action, Clone, PartialEq, Default, Debug)]
