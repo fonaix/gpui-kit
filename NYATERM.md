@@ -14,6 +14,11 @@ Linux x86_64, Rust 1.100.1: cargo test -p gpui-kit --test ui --features
 test-support passed with the local GPUI tree. Verified published resolution
 with cargo tree -p gpui-kit --depth 1.
 
+Opt in to retaining editor undo and redo during temporary read-only
+save locks. Ordinary input and textarea defaults are unchanged; disabling
+an editor or replacing its value still clears history. Linux x86_64,
+Rust 1.100.1: gpui-base temporary_readonly test passed.
+
 ## Previous notes
 
 Branch: `nyaterm`. This 0.13.0 series is based on PR
