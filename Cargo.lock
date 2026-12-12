@@ -29,9 +29,23 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "023da0e5097f46df7092d5280b02efb9bbf8d93298daeced42652463e357d636"
 dependencies = [
  "accesskit 0.24.1",
- "accesskit_consumer",
+ "accesskit_consumer 0.38.0",
  "atspi-common",
  "phf 0.13.1",
+ "serde",
+ "zvariant",
+]
+
+[[package]]
+name = "accesskit_atspi_common"
+version = "0.21.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "49d8189d4f4ea662799d2ecfc5274643d6c00ae0537f3b117e59cb71674ebb0a"
+dependencies = [
+ "accesskit 0.25.2",
+ "accesskit_consumer 0.39.3",
+ "atspi-common",
+ "phf 0.14.0",
  "serde",
  "zvariant",
 ]
@@ -47,14 +61,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "accesskit_consumer"
+version = "0.39.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d3c24cf7f7bebc256ccf27aa3a1e41a3bac8c3ceb8f6a6a61ec987f9f0fca43d"
+dependencies = [
+ "accesskit 0.25.2",
+ "hashbrown 0.17.2",
+]
+
+[[package]]
 name = "accesskit_macos"
 version = "0.26.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ce02dc63b43f0c9296af9ac946312a2dc8814427d7a64d2d600971dac55b6076"
 dependencies = [
  "accesskit 0.24.1",
- "accesskit_consumer",
+ "accesskit_consumer 0.38.0",
  "hashbrown 0.16.1",
+ "objc2 0.5.3",
+ "objc2-app-kit 0.2.2",
+ "objc2-foundation 0.2.2",
+]
+
+[[package]]
+name = "accesskit_macos"
+version = "0.27.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1b39619ee890fc2143aea1eb3463c27a7bbf345c8d26d3e95ccb7493f1fa70e8"
+dependencies = [
+ "accesskit 0.25.2",
+ "accesskit_consumer 0.39.3",
+ "hashbrown 0.17.2",
  "objc2 0.5.3",
  "objc2-app-kit 0.2.2",
  "objc2-foundation 0.2.2",
@@ -67,7 +105,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "03e156ed3802e35eefe894ef2671bc6c889303d8a7e110b5e1b48f504b91362f"
 dependencies = [
  "accesskit 0.24.1",
- "accesskit_atspi_common",
+ "accesskit_atspi_common 0.19.1",
+ "async-channel",
+ "async-executor",
+ "async-task",
+ "atspi",
+ "futures-lite",
+ "futures-util",
+ "serde",
+ "zbus 5.19.0",
+]
+
+[[package]]
+name = "accesskit_unix"
+version = "0.24.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f3306042385f495780540ed0689c8caf3b976b13a6caccda93be9b745417060e"
+dependencies = [
+ "accesskit 0.25.2",
+ "accesskit_atspi_common 0.21.2",
  "async-channel",
  "async-executor",
  "async-task",
@@ -85,8 +141,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "106c2b961215864d1c2e703ee63269c25c4e80a577ffb2c1017b9c17dcdf83a1"
 dependencies = [
  "accesskit 0.24.1",
- "accesskit_consumer",
+ "accesskit_consumer 0.38.0",
  "hashbrown 0.16.1",
+ "static_assertions",
+ "windows 0.62.2",
+ "windows-core 0.62.2",
+]
+
+[[package]]
+name = "accesskit_windows"
+version = "0.35.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2cf48dbd04039df6029473f97881c7302010896ff48fa1d967422f312f44a12c"
+dependencies = [
+ "accesskit 0.25.2",
+ "accesskit_consumer 0.39.3",
+ "hashbrown 0.17.2",
  "static_assertions",
  "windows 0.62.2",
  "windows-core 0.62.2",
@@ -291,10 +361,54 @@ dependencies = [
 ]
 
 [[package]]
+name = "anstream"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
+dependencies = [
+ "anstyle",
+ "anstyle-parse",
+ "anstyle-query",
+ "anstyle-wincon",
+ "colorchoice",
+ "is_terminal_polyfill",
+ "utf8parse",
+]
+
+[[package]]
 name = "anstyle"
 version = "1.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6c7a9e344b352bef7873e51ff425c2f90d5aa2a252db2b84289c93ff30beb3d7"
+
+[[package]]
+name = "anstyle-parse"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a0571a23d2188b4aae7adc1df454cc81d6232cf37674fa717ac119f6c74d0dc1"
+dependencies = [
+ "utf8parse",
+]
+
+[[package]]
+name = "anstyle-query"
+version = "1.1.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "76a5cf9d05ffa9c878c447b33b069605e890ebcd36d2761f86367873c2ecaa7f"
+dependencies = [
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "anstyle-wincon"
+version = "3.0.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2c2d00c1b2d84cef823d89d4da02ad8ff1e76c969e029da990b40f16dc834221"
+dependencies = [
+ "anstyle",
+ "once_cell_polyfill",
+ "windows-sys 0.61.2",
+]
 
 [[package]]
 name = "anyhow"
@@ -413,9 +527,14 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b60a01f4fbcba6a522ec4d285893bd0ce36f5987a8b3bf636e6aeb2d2acdf8ac"
 dependencies = [
  "bitflags 2.13.2",
+ "futures-channel",
  "futures-util",
  "getrandom 0.4.4",
  "serde",
+ "serde_repr",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
  "zbus 6.6.0",
 ]
 
@@ -1220,6 +1339,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "cbindgen"
+version = "0.29.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2ecb53484c9c167ba674026b656d8a27d7657a58e6066aa902bfb1a4aa00ae20"
+dependencies = [
+ "heck 0.5.0",
+ "indexmap",
+ "log",
+ "proc-macro2",
+ "quote",
+ "serde",
+ "serde_json",
+ "syn 2.0.119",
+ "tempfile",
+ "toml 0.9.12+spec-1.1.0",
+]
+
+[[package]]
 name = "cc"
 version = "1.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1451,6 +1588,12 @@ name = "color_quant"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d7b894f5411737b7867f4827955924d7c254fc9f4d91a6aad6b097804b1018b"
+
+[[package]]
+name = "colorchoice"
+version = "1.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
 
 [[package]]
 name = "combine"
@@ -2686,6 +2829,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "env_filter"
+version = "2.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "288efae2d67fb0418d01f837feb55c7a9cdc4c5db38d3dee91324a1c7ec6fd31"
+dependencies = [
+ "log",
+ "regex",
+]
+
+[[package]]
+name = "env_logger"
+version = "0.11.13"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "75847ee931171ade8f5ed56a733d210d192a925283b9f32a7cff9d50cd82fe47"
+dependencies = [
+ "anstream",
+ "anstyle",
+ "env_filter",
+ "jiff 1.1.1",
+ "log",
+]
+
+[[package]]
 name = "equator"
 version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2729,6 +2895,15 @@ checksum = "fc89bf99e5dc15954a60f707c1e09d7540e5cd9af85fa75caa0b510bc08c5342"
 dependencies = [
  "euclid",
  "svg_fmt",
+]
+
+[[package]]
+name = "etagere"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "482e9b9608874cd691324c61fcc7cc796cf3f7d309b4a6ba4291e240e158fc6f"
+dependencies = [
+ "euclid",
 ]
 
 [[package]]
@@ -3670,9 +3845,9 @@ dependencies = [
 [[package]]
 name = "gpui"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
- "accesskit 0.24.1",
+ "accesskit 0.25.2",
  "anyhow",
  "async-channel",
  "async-task",
@@ -3681,7 +3856,8 @@ dependencies = [
  "criterion",
  "derive_more",
  "embed-resource",
- "etagere",
+ "env_logger",
+ "etagere 0.3.1",
  "futures",
  "futures-concurrency",
  "getrandom 0.3.4",
@@ -3695,11 +3871,12 @@ dependencies = [
  "gpui_util",
  "hdrhistogram",
  "heapless",
+ "icu_properties",
  "icu_segmenter",
  "image",
  "inventory",
  "itertools 0.14.0",
- "jiff 0.2.46",
+ "jiff 1.1.1",
  "libc",
  "log",
  "lyon_path",
@@ -3709,13 +3886,12 @@ dependencies = [
  "parking",
  "parking_lot",
  "pin-project",
- "pollster 0.4.0",
+ "pollster 1.0.3",
  "postage",
  "profiling",
  "proptest",
  "rand 0.9.5",
  "raw-window-handle",
- "regex",
  "resvg",
  "schemars",
  "seahash",
@@ -3736,7 +3912,6 @@ dependencies = [
  "waker-fn",
  "web-time",
  "windows 0.62.2",
- "zed-scap 0.0.8-zed (git+https://github.com/zed-industries/scap?rev=b5c86ec58dd4b6b7732bf6ac8be03d6b1f190a82)",
 ]
 
 [[package]]
@@ -3754,7 +3929,7 @@ dependencies = [
  "gpui-base",
  "gpui-fast",
  "gpui-fast-platform",
- "gpui-pre-macros",
+ "gpui-macros",
  "gpui_platform",
  "gpui_sum_tree",
  "html5ever 0.27.0",
@@ -3834,7 +4009,7 @@ dependencies = [
  "gpui-component-macros",
  "gpui-fast",
  "gpui-kit-assets",
- "gpui-pre-macros",
+ "gpui-macros",
  "gpui_platform",
  "gpui_platform_apple",
  "gpui_sum_tree",
@@ -3985,7 +4160,7 @@ dependencies = [
  "criterion",
  "derive_more",
  "embed-resource",
- "etagere",
+ "etagere 0.2.15",
  "futures",
  "futures-concurrency",
  "getrandom 0.3.4",
@@ -4040,7 +4215,7 @@ dependencies = [
  "waker-fn",
  "web-time",
  "windows 0.62.2",
- "zed-scap 0.0.8-zed (registry+https://github.com/rust-lang/crates.io-index)",
+ "zed-scap",
 ]
 
 [[package]]
@@ -4052,13 +4227,13 @@ dependencies = [
  "anyhow",
  "async-task",
  "block2 0.6.2",
- "cbindgen",
+ "cbindgen 0.28.0",
  "core-foundation 0.10.1",
  "core-foundation-sys 0.8.7",
  "core-graphics 0.24.0",
  "core-text",
  "dispatch2",
- "etagere",
+ "etagere 0.2.15",
  "futures",
  "gpui-fast",
  "gpui-pre-util",
@@ -4089,7 +4264,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b9a3ddb41a49eae2cb49e31febcbd1cbfd8d587e58e1afcc7d2a09530ed6a426"
 dependencies = [
  "anyhow",
- "etagere",
+ "etagere 0.2.15",
  "find-msvc-tools",
  "gpui-fast",
  "gpui-pre-util",
@@ -4108,7 +4283,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bdf78290e51db6ea03940888af6cca2e1c0075a32637a369d9a43cfd2c486100"
 dependencies = [
  "accesskit 0.24.1",
- "accesskit_unix",
+ "accesskit_unix 0.22.1",
  "anyhow",
  "as-raw-xcb-connection",
  "ashpd 0.13.13",
@@ -4140,8 +4315,8 @@ dependencies = [
  "wayland-protocols-plasma",
  "wayland-protocols-wlr",
  "x11rb",
- "xkbcommon",
- "zed-scap 0.0.8-zed (registry+https://github.com/rust-lang/crates.io-index)",
+ "xkbcommon 0.8.0",
+ "zed-scap",
  "zed-xim 0.4.0-zed (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
@@ -4152,7 +4327,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6179f1452b46e61bb81ea4d865293ff32f32b4e92b3f174864581cc56990f5bc"
 dependencies = [
  "accesskit 0.24.1",
- "accesskit_macos",
+ "accesskit_macos 0.26.3",
  "anyhow",
  "block2 0.6.2",
  "core-foundation 0.10.1",
@@ -4226,7 +4401,7 @@ dependencies = [
  "futures",
  "parking_lot",
  "rand 0.9.5",
- "wasm_thread",
+ "wasm_thread 0.3.3 (registry+https://github.com/rust-lang/crates.io-index)",
  "web-time",
 ]
 
@@ -4256,7 +4431,7 @@ dependencies = [
  "uuid",
  "wasm-bindgen",
  "wasm-bindgen-futures",
- "wasm_thread",
+ "wasm_thread 0.3.3 (registry+https://github.com/rust-lang/crates.io-index)",
  "web-sys",
  "web-time",
 ]
@@ -4270,7 +4445,7 @@ dependencies = [
  "anyhow",
  "bytemuck",
  "cosmic-text",
- "etagere",
+ "etagere 0.2.15",
  "gpui-fast",
  "gpui-pre-util",
  "image",
@@ -4299,7 +4474,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9acec2e0b37a3f2368cec3570173e5f70d645d6ac7cd7d5aa4f9bdc88b833878"
 dependencies = [
  "accesskit 0.24.1",
- "accesskit_windows",
+ "accesskit_windows 0.34.0",
  "anyhow",
  "dunce",
  "futures",
@@ -4350,7 +4525,7 @@ dependencies = [
  "gpui-fast-platform",
  "gpui-fast-web",
  "gpui-kit-assets",
- "gpui-pre-macros",
+ "gpui-macros",
  "gpui_platform",
  "gpui_platform_web",
  "image",
@@ -4405,7 +4580,7 @@ dependencies = [
 [[package]]
 name = "gpui-macros"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "heck 0.5.0",
  "proc-macro2",
@@ -4426,7 +4601,7 @@ dependencies = [
  "backtrace",
  "bitflags 2.13.2",
  "derive_more",
- "etagere",
+ "etagere 0.2.15",
  "futures",
  "getrandom 0.3.4",
  "gpui-pre-http-client",
@@ -4486,13 +4661,13 @@ dependencies = [
  "anyhow",
  "async-task",
  "block2 0.6.2",
- "cbindgen",
+ "cbindgen 0.28.0",
  "core-foundation 0.10.1",
  "core-foundation-sys 0.8.7",
  "core-graphics 0.24.0",
  "core-text",
  "dispatch2",
- "etagere",
+ "etagere 0.2.15",
  "futures",
  "gpui-pre",
  "gpui-pre-util",
@@ -4713,18 +4888,19 @@ dependencies = [
 [[package]]
 name = "gpui_bench_metrics"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "anyhow",
  "criterion",
  "libc",
  "perf-event2",
+ "windows 0.62.2",
 ]
 
 [[package]]
 name = "gpui_derive_refineable"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4734,7 +4910,7 @@ dependencies = [
 [[package]]
 name = "gpui_http_client"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "anyhow",
  "bytes",
@@ -4752,7 +4928,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "anyhow",
  "console_error_panic_hook",
@@ -4768,25 +4944,25 @@ dependencies = [
 [[package]]
 name = "gpui_platform_apple"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "anyhow",
  "async-task",
  "block2 0.6.2",
- "cbindgen",
+ "cbindgen 0.29.4",
  "core-foundation 0.10.1",
  "core-foundation-sys 0.8.7",
  "core-graphics 0.24.0",
  "core-text",
  "dispatch2",
- "etagere",
+ "etagere 0.3.1",
  "futures",
  "gpui",
  "gpui_util",
  "image",
  "libc",
  "log",
- "mach2 0.6.0",
+ "mach2 0.8.1",
  "objc2 0.6.5",
  "objc2-core-foundation",
  "objc2-core-graphics",
@@ -4798,7 +4974,6 @@ dependencies = [
  "objc2-security",
  "parking_lot",
  "pathfinder_geometry",
- "serde_json",
  "smallvec",
  "thiserror 2.0.21",
  "zed-font-kit 0.14.1-zed (git+https://github.com/zed-industries/font-kit?rev=94b0f28166665e8fd2f53ff6d268a14955c82269)",
@@ -4807,7 +4982,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_ios"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "anyhow",
  "block2 0.6.2",
@@ -4828,13 +5003,13 @@ dependencies = [
 [[package]]
 name = "gpui_platform_linux"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
- "accesskit 0.24.1",
- "accesskit_unix",
+ "accesskit 0.25.2",
+ "accesskit_unix 0.24.2",
  "anyhow",
  "as-raw-xcb-connection",
- "ashpd 0.13.13",
+ "ashpd 0.14.3",
  "async-process",
  "bytemuck",
  "calloop",
@@ -4864,18 +5039,17 @@ dependencies = [
  "wayland-protocols-plasma",
  "wayland-protocols-wlr",
  "x11rb",
- "xkbcommon",
- "zed-scap 0.0.8-zed (git+https://github.com/zed-industries/scap?rev=b5c86ec58dd4b6b7732bf6ac8be03d6b1f190a82)",
+ "xkbcommon 0.9.0",
  "zed-xim 0.4.0-zed (git+https://github.com/nyakang/xim-rs.git?rev=d422786a20d3da13e610ca8faec6b518dc008f5f)",
 ]
 
 [[package]]
 name = "gpui_platform_macos"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
- "accesskit 0.24.1",
- "accesskit_macos",
+ "accesskit 0.25.2",
+ "accesskit_macos 0.27.3",
  "anyhow",
  "block2 0.6.2",
  "core-foundation 0.10.1",
@@ -4911,7 +5085,7 @@ dependencies = [
 [[package]]
 name = "gpui_platform_web"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "anyhow",
  "async-channel",
@@ -4933,7 +5107,7 @@ dependencies = [
  "uuid",
  "wasm-bindgen",
  "wasm-bindgen-futures",
- "wasm_thread",
+ "wasm_thread 0.3.3 (git+https://github.com/zed-industries/wasm_thread?rev=0cf96c7708dfb97ccf3da50347e25edcf75d6937)",
  "web-sys",
  "web-time",
 ]
@@ -4941,10 +5115,10 @@ dependencies = [
 [[package]]
 name = "gpui_platform_windows"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
- "accesskit 0.24.1",
- "accesskit_windows",
+ "accesskit 0.25.2",
+ "accesskit_windows 0.35.3",
  "anyhow",
  "dunce",
  "futures",
@@ -4959,6 +5133,7 @@ dependencies = [
  "rand 0.9.5",
  "raw-window-handle",
  "smallvec",
+ "unicode-bidi",
  "uuid",
  "windows 0.62.2",
  "windows-core 0.62.2",
@@ -4969,7 +5144,7 @@ dependencies = [
 [[package]]
 name = "gpui_refineable"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "gpui_derive_refineable",
 ]
@@ -4977,10 +5152,10 @@ dependencies = [
 [[package]]
 name = "gpui_renderer_d3d11"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "anyhow",
- "etagere",
+ "etagere 0.3.1",
  "find-msvc-tools",
  "gpui",
  "gpui_util",
@@ -4994,12 +5169,12 @@ dependencies = [
 [[package]]
 name = "gpui_renderer_wgpu"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "anyhow",
  "bytemuck",
  "cosmic-text",
- "etagere",
+ "etagere 0.3.1",
  "gpui",
  "gpui_util",
  "image",
@@ -5011,7 +5186,6 @@ dependencies = [
  "raw-window-handle",
  "smallvec",
  "swash",
- "ttf-parser",
  "unicode-bidi",
  "unicode-segmentation",
  "web-sys",
@@ -5022,7 +5196,7 @@ dependencies = [
 [[package]]
 name = "gpui_scheduler"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "async-task",
  "backtrace",
@@ -5030,14 +5204,14 @@ dependencies = [
  "futures",
  "parking_lot",
  "rand 0.9.5",
- "wasm_thread",
+ "wasm_thread 0.3.3 (git+https://github.com/zed-industries/wasm_thread?rev=0cf96c7708dfb97ccf3da50347e25edcf75d6937)",
  "web-time",
 ]
 
 [[package]]
 name = "gpui_shared_string"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "schemars",
  "serde",
@@ -5047,7 +5221,7 @@ dependencies = [
 [[package]]
 name = "gpui_sum_tree"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "heapless",
  "rayon",
@@ -5056,7 +5230,7 @@ dependencies = [
 [[package]]
 name = "gpui_util"
 version = "0.3.0"
-source = "git+https://github.com/nyakang/gpui?rev=5a6716f0292612565c41d8bb8e47f0eb9b18d23e#5a6716f0292612565c41d8bb8e47f0eb9b18d23e"
+source = "git+https://github.com/nyakang/gpui?rev=84b6f88d240ad9ef46054997987b5b4129baf30b#84b6f88d240ad9ef46054997987b5b4129baf30b"
 dependencies = [
  "anyhow",
  "log",
@@ -5836,6 +6010,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "is_terminal_polyfill"
+version = "1.70.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a6cb138bb79a146c1bd460005623e142ef0181e3d0219cb493e02f7d08a35695"
+
+[[package]]
 name = "itertools"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6341,6 +6521,12 @@ name = "mach2"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dae608c151f68243f2b000364e1f7b186d9c29845f7d2d85bd31b9ad77ad552b"
+
+[[package]]
+name = "mach2"
+version = "0.8.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "173eb56ebc9c6be115dcacdefc557bd5f7d3692ea44e98dcfc0bd257c6292ab9"
 
 [[package]]
 name = "macro_rules_attribute"
@@ -7471,6 +7657,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
+name = "once_cell_polyfill"
+version = "1.70.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+
+[[package]]
 name = "oo7"
 version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8144,6 +8336,12 @@ name = "pollster"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2f3a9f18d041e6d0e102a0a46750538147e5e8992d3b4873aaafee2520b00ce3"
+
+[[package]]
+name = "pollster"
+version = "1.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7e9b9cf600136f5b976fbc5727d58c26e1ecab8ee23088d44ef1c7af793550ab"
 
 [[package]]
 name = "poly1305"
@@ -10641,6 +10839,21 @@ dependencies = [
 
 [[package]]
 name = "toml"
+version = "0.9.12+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cf92845e79fc2e2def6a5d828f0801e29a2f8acc037becc5ab08595c7d5e9863"
+dependencies = [
+ "indexmap",
+ "serde_core",
+ "serde_spanned 1.1.3",
+ "toml_datetime 0.7.5+spec-1.1.0",
+ "toml_parser",
+ "toml_writer",
+ "winnow 0.7.15",
+]
+
+[[package]]
+name = "toml"
 version = "1.2.3+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073"
@@ -10661,6 +10874,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "22cddaf88f4fbc13c51aebbf5f8eceb5c7c5a9da2ac40a13519eb5b0a0e8f11c"
 dependencies = [
  "serde",
+]
+
+[[package]]
+name = "toml_datetime"
+version = "0.7.5+spec-1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "92e1cfed4a3038bc5a127e35a2d360f145e1f4b971b551a2ba5fd7aedf7e1347"
+dependencies = [
+ "serde_core",
 ]
 
 [[package]]
@@ -11517,6 +11739,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "utf8parse"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
+
+[[package]]
 name = "utf_types"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -11719,6 +11947,17 @@ name = "wasm_thread"
 version = "0.3.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b7516db7f32decdadb1c3b8deb1b7d78b9df7606c5cc2f6241737c2ab3a0258e"
+dependencies = [
+ "futures",
+ "js-sys",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
+name = "wasm_thread"
+version = "0.3.3"
+source = "git+https://github.com/zed-industries/wasm_thread?rev=0cf96c7708dfb97ccf3da50347e25edcf75d6937#0cf96c7708dfb97ccf3da50347e25edcf75d6937"
 dependencies = [
  "futures",
  "js-sys",
@@ -13207,6 +13446,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "xkbcommon"
+version = "0.9.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a7a974f48060a14e95705c01f24ad9c3345022f4d97441b8a36beb7ed5c4a02d"
+dependencies = [
+ "as-raw-xcb-connection",
+ "libc",
+ "memmap2",
+ "xkeysym",
+]
+
+[[package]]
 name = "xkeysym"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -13512,21 +13763,6 @@ dependencies = [
  "screencapturekit-sys",
  "sysinfo 0.31.4",
  "tao-core-video-sys",
- "windows 0.61.3",
- "windows-capture",
- "x11",
- "xcb",
-]
-
-[[package]]
-name = "zed-scap"
-version = "0.0.8-zed"
-source = "git+https://github.com/zed-industries/scap?rev=b5c86ec58dd4b6b7732bf6ac8be03d6b1f190a82#b5c86ec58dd4b6b7732bf6ac8be03d6b1f190a82"
-dependencies = [
- "anyhow",
- "log",
- "rand 0.8.8",
- "sysinfo 0.31.4",
  "windows 0.61.3",
  "windows-capture",
  "x11",
