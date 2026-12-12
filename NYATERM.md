@@ -1,5 +1,21 @@
 # NyaTerm GPUI Kit fork
 
+## Upstream synchronization (2026-12-13)
+
+Branch: `nyaterm`. Base: `longbridge/gpui-kit@b8bcec57301690c8aebc0f38eb7a8d15dc1cae4c`.
+Previous tip `8f5d3757e83595f9784355122cd2646eee4b5bd6` retained at `backup/nyaterm-20261213`.
+
+Rebase the Kit patches from the now merged #4576 onto main. Keep
+presentation overrides, dialog tracking, source geometry and official macros.
+Use the typed OpenType tag constructor for tabular figures. Pin all six
+GPUI family entries to nyakang/gpui@84b6f88d240ad9ef46054997987b5b4129baf30b.
+
+Linux x86_64, Rust 1.100.1: cargo test -p gpui-kit --test ui --features
+test-support passed with the local GPUI tree. Verified published resolution
+with cargo tree -p gpui-kit --depth 1.
+
+## Previous notes
+
 Branch: `nyaterm`. This 0.13.0 series is based on PR
 <https://github.com/longbridge/gpui-kit/pull/4576> at the frozen head
 `ab4aa8c50092e916ad58b55089f4f0a432456869` (not an upstream release or merged PR).
