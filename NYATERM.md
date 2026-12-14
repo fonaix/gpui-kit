@@ -1,5 +1,9 @@
 # NyaTerm GPUI Kit fork
 
+## Upstream synchronization (2026-12-14)
+
+Rebased onto `longbridge/gpui-kit@e267c2d3d6c14a878d3c1bca6c24c7d174aef004`. Backup at `backup/nyaterm-20261214`. Pin all GPUI family dependencies to `nyakang/gpui@04a6604ec047c012a1d54239b7e79c8b10f969ae` for Windows maximized startup. Linux x64 Kit library test target built against the published revision.
+
 ## Upstream synchronization (2026-12-13)
 
 Branch: `nyaterm`. Base: `longbridge/gpui-kit@b8bcec57301690c8aebc0f38eb7a8d15dc1cae4c`.
