@@ -1,5 +1,12 @@
 # NyaTerm GPUI Kit fork
 
+## X11 file drops (NyaTerm #1088)
+
+Pin all six GPUI dependencies to `nyakang/gpui@479d46bf8272153646a8c8aad76990e31e9567a6`
+so Kit and the application use the same X11 file URI preference fix.
+Verified published dependency resolution on Linux x86_64 with
+`cargo +stable tree --locked -p gpui-kit --depth 1`.
+
 ## Upstream synchronization (2026-12-14)
 
 Rebased onto `longbridge/gpui-kit@e267c2d3d6c14a878d3c1bca6c24c7d174aef004`. Backup at `backup/nyaterm-20261214`. Pin all GPUI family dependencies to `nyakang/gpui@04a6604ec047c012a1d54239b7e79c8b10f969ae` for Windows maximized startup. Linux x64 Kit library test target built against the published revision.
