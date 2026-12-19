@@ -19,7 +19,7 @@ workspace = true
 default = ["gpui-pre", "component", "assets", "x11", "web-threads"]
 # The default engine, standalone GPUI (`gpui-pre` is a legacy feature name). Turn default
 # features off and enable `gpui-fast` instead to build without it.
-gpui-pre = ["dep:gpui", "gpui-fast-platform?/windows-manifest-provided-by-host", "dep:gpui_platform", "dep:gpui_web", "gpui-base/gpui-pre", "gpui-component?/gpui-pre", "gpui-kit-assets?/gpui-pre"]
+gpui-pre = ["dep:gpui", "dep:gpui_platform", "dep:gpui_web", "gpui-base/gpui-pre", "gpui-component?/gpui-pre", "gpui-kit-assets?/gpui-pre"]
 # Linux and FreeBSD keep Wayland enabled when X11 is omitted.
 x11 = ["gpui_platform?/x11", "gpui-fast-platform?/x11"]
 # Run the browser platform on Web Workers. It needs a nightly toolchain with
