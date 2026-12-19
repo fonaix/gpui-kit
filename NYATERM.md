@@ -1,5 +1,15 @@
 # NyaTerm GPUI Kit fork
 
+## Upstream synchronization (2026-12-20)
+
+Pin all six standalone GPUI dependencies to nyakang/gpui@a44f906eb77d42f80200953f44ea97026aa7076c
+based on zed-industries/gpui@b3503fcd910f715554969a4750b737d0d81e1654.
+The Apple text system no longer owns Metal shader features. Keep runtime_shaders
+on gpui_platform and request only font-kit for the macOS text fixture.
+The previous Kit tip 12870fd6d8860173f957947a88a1f610af2f2f11 remains at
+backup/nyaterm-20261220. Validated cargo check --locked -p gpui-kit on
+Windows x64 with Rust 1.100.1. Native macOS tests remain outstanding.
+
 ## X11 file drops (NyaTerm #1088)
 
 Pin all six GPUI dependencies to `nyakang/gpui@479d46bf8272153646a8c8aad76990e31e9567a6`
