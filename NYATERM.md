@@ -1,5 +1,11 @@
 # NyaTerm GPUI Kit fork
 
+## Windows modal cursor ownership
+
+Pin all six GPUI dependencies to nyakang/gpui@ab8c47c1b14a9fd56fb1b8add297ac75a43b7276
+to share the disabled-owner cursor fix with NyaTerm. Linux locked Cargo metadata
+resolves a single GPUI revision.
+
 ## Windows initial placement and shutdown queries
 
 Pin all six GPUI dependencies to nyakang/gpui@72cbffae52bd63077024424dab50bc87ff33f78e
