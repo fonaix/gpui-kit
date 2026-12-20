@@ -1,5 +1,11 @@
 # NyaTerm GPUI Kit fork
 
+## Non-Windows builds (2026-12-20)
+
+Pin GPUI to nyakang/gpui@aea6a4e4725f787d448a5696ad78973d774b0c9e so ordinary
+Linux builds can compile without test window support. Verified with
+cargo check --locked -p gpui-kit on Linux x64.
+
 ## Upstream synchronization (2026-12-20)
 
 Pin all six standalone GPUI dependencies to nyakang/gpui@a44f906eb77d42f80200953f44ea97026aa7076c
