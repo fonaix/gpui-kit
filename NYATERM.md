@@ -1,5 +1,11 @@
 # NyaTerm GPUI Kit fork
 
+## Windows initial placement and shutdown queries
+
+Pin all six GPUI dependencies to nyakang/gpui@72cbffae52bd63077024424dab50bc87ff33f78e
+for restored first-show placement and typed Windows shutdown queries.
+Windows x64 cargo check --locked -p gpui-kit passed with existing deprecation warnings.
+
 ## Windows shutdown (2026-12-20)
 
 Pin all six dependencies to nyakang/gpui@9fa37ce31c50be6b2aee25beb8b157f5a048c3e8
