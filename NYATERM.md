@@ -1,5 +1,11 @@
 # NyaTerm GPUI Kit fork
 
+## Windows shutdown (2026-12-20)
+
+Pin all six dependencies to nyakang/gpui@9fa37ce31c50be6b2aee25beb8b157f5a048c3e8
+to share the Windows shutdown APIs with NyaTerm. Verified on Linux x64 with
+cargo check --locked -p gpui-kit.
+
 ## Non-Windows builds (2026-12-20)
 
 Pin GPUI to nyakang/gpui@aea6a4e4725f787d448a5696ad78973d774b0c9e so ordinary
