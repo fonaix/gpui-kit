@@ -128,3 +128,7 @@ remains optional upstream functionality; it does not provide NyaTerm native
 overlay extensions and is not claimed to pass this fork's native acceptance.
 Windows/macOS runtime behavior still requires native OS validation; the GPUI
 fork records platform cross checks and the fixtures to execute before release.
+
+## Privacy-lock runtime alignment
+
+Pin the entire GPUI family to nyakang/gpui 4f12366606412589846dcecd0927ff91c034a0bb for first-frame protection and Wayland restoration. Verified one runtime with cargo tree --locked -p gpui-kit -i gpui on Linux.
