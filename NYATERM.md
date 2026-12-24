@@ -139,3 +139,9 @@ Weston follow-up pinned to cd2f5ae30985490feb8184768745a9269cb00da6. Verified th
 
 Pin GPUI to e6ae148fc2ba4afce7212a03b5aa45751678cf8d for dialog suspension during lock.
 Linux cargo tree --locked -i gpui confirmed a single shared revision.
+
+## Windows locked standby (#1530)
+
+Align the nyaterm branch with GPUI 0df2323066fcc14497aee1dd7843d77c90011ed6
+to keep interactive sessions refreshing after a console-off event. Verified
+manifest and lockfile pins and GPUI Windows GNU all-targets compilation.
