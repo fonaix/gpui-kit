@@ -145,3 +145,6 @@ Linux cargo tree --locked -i gpui confirmed a single shared revision.
 Align the nyaterm branch with GPUI 0df2323066fcc14497aee1dd7843d77c90011ed6
 to keep interactive sessions refreshing after a console-off event. Verified
 manifest and lockfile pins and GPUI Windows GNU all-targets compilation.
+## Windows dead-key state (2026-12-25)
+
+Pin all six GPUI dependencies to `nyakang/gpui@9b3c361c3c28b6d49021dfdac686fc231db9f374` so the kit shares the Windows dead-key state fix with NyaTerm.
