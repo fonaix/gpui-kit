@@ -12,8 +12,9 @@ use gpui::{
     Edges, Entity, EventEmitter, FocusHandle, Focusable, Half as _, InteractiveElement, IntoElement,
     KeyBinding, ParentElement, Pixels, Render, Role, ScrollHandle, SharedString,
     StatefulInteractiveElement, Styled, WeakEntity, Window, anchored, canvas, deferred, div,
-    prelude::FluentBuilder, px, rems,
+    native_overlay, prelude::FluentBuilder, px, rems,
 };
+use gpui::NativeOverlayInput;
 use gpui::{ClickEvent, KeyDownEvent, MouseDownEvent, OwnedMenuItem, Point, Subscription, Task};
 use gpui_base::{
     Align, LayoutDirection, LogicalStyledExt as _, Placement, Positioner, TestSupportExt as _,
@@ -522,6 +523,17 @@ pub struct PopupMenu {
     /// reaches it, while the scroll offset is still baked into its anchor.
     priority: usize,
 
+    /// Whether this menu's layers are presented on the native overlay surface
+    /// instead of the window scene.
+    ///
+    /// A webview or remote session hosted in a native child window composes
+    /// above everything its owner window paints, so a menu left in the window
+    /// scene can only be seen by hiding that child. Painting the menu on the
+    /// overlay window keeps the child visible underneath. The flag is inherited
+    /// by submenus: each level has its own deferred layer, and a submenu left
+    /// behind in the window scene would still be covered.
+    present_above_native: bool,
+
     _subscriptions: Vec<Subscription>,
 }
 
@@ -561,6 +573,7 @@ impl PopupMenu {
             size: Size::default(),
             side: Side::Right,
             priority: gpui_base::POPUP_PRIORITY,
+            present_above_native: false,
             _subscriptions: vec![],
         }
     }
@@ -583,6 +596,35 @@ impl PopupMenu {
     pub fn action_context(mut self, handle: FocusHandle) -> Self {
         self.action_context = Some(handle);
         self
+    }
+
+    /// Presents this menu, and every submenu it opens, on the native overlay
+    /// surface.
+    ///
+    /// Use it where a native child window (a webview, a remote session) owns the
+    /// area the menu opens over: the child composes above the window scene, so
+    /// the menu would be invisible there and the child would have to be hidden
+    /// for as long as the menu is open.
+    pub fn present_above_native(mut self, present: bool) -> Self {
+        self.present_above_native = present;
+        self
+    }
+
+    /// Whether this menu is presented on the native overlay surface.
+    pub fn presents_above_native(&self) -> bool {
+        self.present_above_native
+    }
+
+    /// Switches the presentation of an open menu, keeping submenus in step.
+    pub fn set_present_above_native(&mut self, present: bool, cx: &mut Context<Self>) {
+        self.present_above_native = present;
+        for item in &self.menu_items {
+            if let PopupMenuItem::Submenu { menu, .. } = item {
+                menu.update(cx, |menu, cx| {
+                    menu.set_present_above_native(present, cx);
+                });
+            }
+        }
     }
 
     pub(crate) fn set_action_context(
@@ -958,9 +1000,13 @@ impl PopupMenu {
         let submenu = PopupMenu::build(window, cx, f);
         let parent_menu = cx.entity().downgrade();
         let parent_priority = self.priority;
+        // A submenu has a layer of its own, so it inherits the presentation of
+        // the menu that opened it rather than deciding for itself.
+        let present_above_native = self.present_above_native;
         submenu.update(cx, |view, _| {
             view.parent_menu = Some(parent_menu);
             view.priority = parent_priority + 1;
+            view.present_above_native = present_above_native;
             view.accessibility_label
                 .get_or_insert_with(|| label.clone());
         });
@@ -2004,6 +2050,7 @@ impl PopupMenu {
                 .when(selected, |this| {
                     let menu = menu.clone();
                     let priority = gpui_base::layer_priority(self.priority + 1);
+                    let present_above_native = self.present_above_native;
                     let (corner, anchor) = submenu_attachment(LayoutDirection::global(cx).is_rtl());
                     // Built once the item is placed and attached to it, with no
                     // offset: a platform that places popups itself flips it
@@ -2036,6 +2083,16 @@ impl PopupMenu {
                                         ))
                                         .child(menu)
                                         .into_any_element()
+                                };
+                                // A submenu is its own deferred layer, so the
+                                // overlay scope has to be entered inside it. A
+                                // wrapper around the parent layer would not reach
+                                // a draw painted in a later pass.
+                                let submenu = if present_above_native {
+                                    native_overlay(submenu, NativeOverlayInput::Region)
+                                        .into_any_element()
+                                } else {
+                                    submenu
                                 };
                                 let mut submenu = deferred(submenu)
                                     .with_priority(priority)
@@ -2410,6 +2467,57 @@ mod tests {
         assert_eq!(layout.separator_horizontal_margin, px(0.));
         assert_eq!(layout.disabled_opacity, Some(1.));
         assert_eq!(layout.item_radius, px(4.));
+    }
+
+    #[gpui::test]
+    fn submenus_inherit_native_overlay_presentation(cx: &mut gpui::TestAppContext) {
+        cx.update(crate::init);
+        let (parent, cx) = cx.add_window_view(|window, cx| {
+            PopupMenu::build(window, cx, |menu, window, cx| {
+                menu.present_above_native(true)
+                    .item(PopupMenuItem::new("About"))
+                    .submenu("Settings", window, cx, |menu, _, _| {
+                        menu.item(PopupMenuItem::new("Info"))
+                    })
+            })
+        });
+        let (child, plain) = parent.read_with(cx, |menu, _| {
+            let submenu = |menu: &PopupMenu| {
+                menu.menu_items
+                    .iter()
+                    .find_map(|item| match item {
+                        PopupMenuItem::Submenu { menu, .. } => Some(menu.clone()),
+                        _ => None,
+                    })
+                    .expect("the menu has a submenu")
+            };
+            (submenu(menu), menu.presents_above_native())
+        });
+        assert!(plain);
+        assert!(
+            child.read_with(cx, |child, _| child.presents_above_native()),
+            "a submenu is a layer of its own and must follow its parent"
+        );
+
+        // The opposite direction: a window-scene menu must not leak the overlay
+        // scope into children it opens.
+        let (parent, cx) = cx.add_window_view(|window, cx| {
+            PopupMenu::build(window, cx, |menu, window, cx| {
+                menu.submenu("Settings", window, cx, |menu, _, _| {
+                    menu.item(PopupMenuItem::new("Info"))
+                })
+            })
+        });
+        let child = parent.read_with(cx, |menu, _| {
+            menu.menu_items
+                .iter()
+                .find_map(|item| match item {
+                    PopupMenuItem::Submenu { menu, .. } => Some(menu.clone()),
+                    _ => None,
+                })
+                .expect("the menu has a submenu")
+        });
+        assert!(!child.read_with(cx, |child, _| child.presents_above_native()));
     }
 
     #[gpui::test]
