@@ -617,6 +617,9 @@ impl PopupMenu {
 
     /// Switches the presentation of an open menu, keeping submenus in step.
     pub fn set_present_above_native(&mut self, present: bool, cx: &mut Context<Self>) {
+        if self.present_above_native == present {
+            return;
+        }
         self.present_above_native = present;
         for item in &self.menu_items {
             if let PopupMenuItem::Submenu { menu, .. } = item {
@@ -625,6 +628,7 @@ impl PopupMenu {
                 });
             }
         }
+        cx.notify();
     }
 
     pub(crate) fn set_action_context(
@@ -2266,7 +2270,7 @@ impl Render for PopupMenu {
             layout,
         };
 
-        v_flex()
+        let menu = v_flex()
             .id("popup-menu")
             .role(Role::Menu)
             .when_some(self.accessibility_label.clone(), |this, label| {
@@ -2346,7 +2350,13 @@ impl Render for PopupMenu {
             })
             .vertical_scrollbar(&self.scroll_handle)
             .test_support()
-            .track_focus(&self.focus_handle)
+            .track_focus(&self.focus_handle);
+
+        if self.present_above_native {
+            native_overlay(menu, NativeOverlayInput::Region).into_any_element()
+        } else {
+            menu.into_any_element()
+        }
     }
 }
 
