@@ -854,6 +854,7 @@ impl VirtualList {
                     event.delta,
                     window.line_height(),
                     handle.bounds().size,
+                    crate::event::page_scroll_overlap_lines(cx),
                 );
                 let along = if axis.is_vertical() {
                     delta.y.abs() >= delta.x.abs()

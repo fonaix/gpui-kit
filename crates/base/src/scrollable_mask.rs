@@ -535,7 +535,12 @@ impl<H: ScrollbarHandle + Clone> Element for ScrollableMask<H> {
                         return;
                     }
 
-                    let mut delta = crate::event::wheel_pixels(event.delta, line_height, viewport);
+                    let mut delta = crate::event::wheel_pixels(
+                        event.delta,
+                        line_height,
+                        viewport,
+                        crate::event::page_scroll_overlap_lines(cx),
+                    );
 
                     // With nothing to scroll sideways, a swipe that moves
                     // vertically at all belongs to the parent scroller.
