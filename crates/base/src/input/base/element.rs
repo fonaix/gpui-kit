@@ -1395,8 +1395,9 @@ impl<M: InputModeKind, R: EditorLineNumberRenderer> TextElement<M, R> {
                 }
                 let now = cx.background_executor().now();
                 let claimed_around = crate::scroll_bounce::claimed_around(hitbox, window, cx);
+                let overlap_lines = crate::event::page_scroll_overlap_lines(cx);
                 let (takes, held) = state.update(cx, |state, cx| {
-                    let delta = state.wheel_pixels(event, window.line_height());
+                    let delta = state.wheel_pixels(event, window.line_height(), overlap_lines);
                     (
                         state.takes_scroll(event, delta, claimed_around, now, cx),
                         state.holds_scroll(event, now),

@@ -771,7 +771,12 @@ impl Element for ScrollBounce {
                 let takes = takes_wheel(
                     &state,
                     event,
-                    crate::event::wheel_pixels(event.delta, window.line_height(), bounds.size),
+                    crate::event::wheel_pixels(
+                        event.delta,
+                        window.line_height(),
+                        bounds.size,
+                        crate::event::page_scroll_overlap_lines(cx),
+                    ),
                     handle.offset().y,
                     max_scroll_extent(handle.as_ref()),
                     bounces && !claimed_around,
@@ -958,8 +963,12 @@ impl Element for ScrollBounce {
                 let Some(start) = take_scroll(hitbox, event, cx) else {
                     return;
                 };
-                let mut delta =
-                    crate::event::wheel_pixels(event.delta, window.line_height(), bounds.size);
+                let mut delta = crate::event::wheel_pixels(
+                    event.delta,
+                    window.line_height(),
+                    bounds.size,
+                    crate::event::page_scroll_overlap_lines(cx),
+                );
                 let precise = event.delta.precise();
                 let mut state = state.borrow_mut();
                 // This selected consumer applies the original phase and delta.

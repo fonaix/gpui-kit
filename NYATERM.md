@@ -192,3 +192,39 @@ revision with NyaTerm to avoid duplicate `links = "gpui"` packages.
 
 Validated with the NyaTerm GPUI platform tests and application `cargo check`
 after updating the lockfile.
+
+## Fork import formatting (PR #3)
+
+Normalize the existing plot, text-state and popup-menu imports with rustfmt
+so the workspace formatting check can validate the page-scroll patch. This
+commit changes formatting only. Validated with `cargo fmt --all -- --check`.
+
+## Configurable page-scroll overlap (PR #3, NyaTerm #1695)
+
+Pin every standalone GPUI package to the reviewed repair revision
+`a53dcbb9b33309f8f3fd9cce22392b9f154adecb`, retained on the `nyaterm`
+branch by nyakang/gpui#5. NyaTerm must use this same revision. The shared
+wheel converter reads `PageScrollSettings` for text inputs, bounce containers,
+scrollable masks and virtual lists; carousels and QuickJS use the same GPUI
+conversion. Keep internal converter helpers crate-private. Only page units
+apply overlap; the optional Fast branch retains its existing conversion.
+
+Validated on Linux x86_64 with production `gpui-base`/`gpui-kit` checks,
+production-library Clippy (existing deprecation warnings), workspace rustfmt,
+and `cargo test --locked -p gpui-base --test page_scroll_overlap`. The real
+ScrollBounce regression changes the global after paint and checks zero,
+default and capped overlap, plus unchanged line/pixel input.
+
+The existing library-unit-test harness still depends on removed upstream
+`TestApp` and clock APIs; this patch does not claim that suite passes. The
+optional Fast check also exposes pre-existing IME, scheduler and wheel-API
+incompatibilities; NyaTerm uses the standalone backend above.
+
+## Shell SVG parser alignment (PR #3)
+
+Align Shell's `usvg` to GPUI's 0.51 parser, including the separate `Resolvers`
+argument. `ImageCacheError::Usvg` carries that parser's concrete error type,
+so mixing 0.49 and 0.51 prevents the standalone Shell build. Preserve the
+custom href resolver that rejects filesystem references before rendering.
+Validated with `cargo check -p gpui-shell --no-default-features --features
+gpui-pre,quickjs,components` on Linux x86_64 (existing deprecation warnings).

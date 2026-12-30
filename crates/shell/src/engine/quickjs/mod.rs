@@ -4410,9 +4410,10 @@ impl ShellRuntime {
             bounds.map_or_else(|| window.viewport_size(), |bounds| bounds.size),
         );
         #[cfg(not(feature = "gpui-fast"))]
-        let pixels = event.delta.pixel_delta(
+        let pixels = event.delta.pixel_delta_with_page_overlap(
             line_height,
             bounds.map_or_else(|| window.viewport_size(), |bounds| bounds.size),
+            gpui::PageScrollSettings::overlap_lines(cx),
         );
         let lines = match event.delta {
             gpui::ScrollDelta::Lines(lines) => Some(lines),

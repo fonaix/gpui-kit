@@ -3,19 +3,42 @@ use gpui::{
     StatefulInteractiveElement, TouchPhase, Window,
 };
 
+/// Converts a wheel delta into pixels for a scroll area.
+///
+/// Page deltas (Windows "one screen at a time") cover the viewport minus
+/// `overlap_lines` lines, so consecutive pages share a few lines instead of
+/// butting up against each other. Everything else keeps its usual conversion.
 pub(crate) fn wheel_pixels(
     delta: ScrollDelta,
     line_height: Pixels,
     viewport: Size<Pixels>,
+    overlap_lines: u32,
 ) -> Point<Pixels> {
     #[cfg(feature = "gpui-fast")]
     {
+        // `gpui-fast` has not picked up page-overlap scrolling yet, so page
+        // deltas there still move exactly one viewport.
+        let _ = overlap_lines;
         delta.pixel_delta_for_viewport(line_height, viewport)
     }
     #[cfg(not(feature = "gpui-fast"))]
     {
-        let _ = viewport;
-        delta.pixel_delta(line_height, viewport)
+        delta.pixel_delta_with_page_overlap(line_height, viewport, overlap_lines)
+    }
+}
+
+/// Page-scroll overlap configured by the application, or the GPUI default.
+pub(crate) fn page_scroll_overlap_lines(cx: &App) -> u32 {
+    #[cfg(feature = "gpui-fast")]
+    {
+        // `gpui-fast` has no page-overlap settings yet; page deltas there keep
+        // their exact-viewport behaviour.
+        let _ = cx;
+        0
+    }
+    #[cfg(not(feature = "gpui-fast"))]
+    {
+        gpui::PageScrollSettings::overlap_lines(cx)
     }
 }
 

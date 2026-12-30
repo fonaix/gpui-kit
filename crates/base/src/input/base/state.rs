@@ -3357,12 +3357,18 @@ impl<M: InputModeKind> InputBaseState<M> {
         &self,
         event: &ScrollEvent,
         window_line_height: Pixels,
+        overlap_lines: u32,
     ) -> Point<Pixels> {
         let line_height = self
             .last_layout
             .as_ref()
             .map_or(window_line_height, |layout| layout.line_height);
-        crate::event::wheel_pixels(event.delta, line_height, self.input_bounds.size)
+        crate::event::wheel_pixels(
+            event.delta,
+            line_height,
+            self.input_bounds.size,
+            overlap_lines,
+        )
     }
 
     pub(super) fn on_scroll_wheel(
@@ -3371,7 +3377,8 @@ impl<M: InputModeKind> InputBaseState<M> {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let delta = self.wheel_pixels(event, window.line_height());
+        let overlap_lines = crate::event::page_scroll_overlap_lines(cx);
+        let delta = self.wheel_pixels(event, window.line_height(), overlap_lines);
         let now = cx.background_executor().now();
 
         // An event the text declines scrolls the areas around it instead.
@@ -6847,9 +6854,8 @@ mod tests {
     fn temporary_readonly_keeps_editor_history_only_when_requested(cx: &mut TestAppContext) {
         use crate::input::EditorState;
         cx.update(crate::init);
-        let (editor, cx) = cx.add_window_view(|window, cx| {
-            EditorState::new(window, cx).retain_readonly_history()
-        });
+        let (editor, cx) =
+            cx.add_window_view(|window, cx| EditorState::new(window, cx).retain_readonly_history());
         editor.update_in(cx, |editor, window, cx| {
             editor.insert("edit", window, cx);
             editor.set_readonly(true, cx);
