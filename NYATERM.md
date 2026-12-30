@@ -219,3 +219,12 @@ The existing library-unit-test harness still depends on removed upstream
 `TestApp` and clock APIs; this patch does not claim that suite passes. The
 optional Fast check also exposes pre-existing IME, scheduler and wheel-API
 incompatibilities; NyaTerm uses the standalone backend above.
+
+## Shell SVG parser alignment (PR #3)
+
+Align Shell's `usvg` to GPUI's 0.51 parser, including the separate `Resolvers`
+argument. `ImageCacheError::Usvg` carries that parser's concrete error type,
+so mixing 0.49 and 0.51 prevents the standalone Shell build. Preserve the
+custom href resolver that rejects filesystem references before rendering.
+Validated with `cargo check -p gpui-shell --no-default-features --features
+gpui-pre,quickjs,components` on Linux x86_64 (existing deprecation warnings).

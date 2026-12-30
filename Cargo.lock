@@ -5016,7 +5016,7 @@ dependencies = [
  "tar",
  "tracing",
  "tungstenite 0.29.0",
- "usvg 0.49.0",
+ "usvg 0.51.0",
  "wait-timeout",
  "web-time",
  "windows 0.62.2",
