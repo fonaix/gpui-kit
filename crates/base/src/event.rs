@@ -8,7 +8,7 @@ use gpui::{
 /// Page deltas (Windows "one screen at a time") cover the viewport minus
 /// `overlap_lines` lines, so consecutive pages share a few lines instead of
 /// butting up against each other. Everything else keeps its usual conversion.
-pub fn wheel_pixels(
+pub(crate) fn wheel_pixels(
     delta: ScrollDelta,
     line_height: Pixels,
     viewport: Size<Pixels>,
@@ -28,7 +28,7 @@ pub fn wheel_pixels(
 }
 
 /// Page-scroll overlap configured by the application, or the GPUI default.
-pub fn page_scroll_overlap_lines(cx: &App) -> u32 {
+pub(crate) fn page_scroll_overlap_lines(cx: &App) -> u32 {
     #[cfg(feature = "gpui-fast")]
     {
         // `gpui-fast` has no page-overlap settings yet; page deltas there keep

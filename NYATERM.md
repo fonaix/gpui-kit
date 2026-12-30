@@ -198,3 +198,24 @@ after updating the lockfile.
 Normalize the existing plot, text-state and popup-menu imports with rustfmt
 so the workspace formatting check can validate the page-scroll patch. This
 commit changes formatting only. Validated with `cargo fmt --all -- --check`.
+
+## Configurable page-scroll overlap (PR #3, NyaTerm #1695)
+
+Pin every standalone GPUI package to the reviewed repair revision
+`a53dcbb9b33309f8f3fd9cce22392b9f154adecb`, retained on the `nyaterm`
+branch by nyakang/gpui#5. NyaTerm must use this same revision. The shared
+wheel converter reads `PageScrollSettings` for text inputs, bounce containers,
+scrollable masks and virtual lists; carousels and QuickJS use the same GPUI
+conversion. Keep internal converter helpers crate-private. Only page units
+apply overlap; the optional Fast branch retains its existing conversion.
+
+Validated on Linux x86_64 with production `gpui-base`/`gpui-kit` checks,
+production-library Clippy (existing deprecation warnings), workspace rustfmt,
+and `cargo test --locked -p gpui-base --test page_scroll_overlap`. The real
+ScrollBounce regression changes the global after paint and checks zero,
+default and capped overlap, plus unchanged line/pixel input.
+
+The existing library-unit-test harness still depends on removed upstream
+`TestApp` and clock APIs; this patch does not claim that suite passes. The
+optional Fast check also exposes pre-existing IME, scheduler and wheel-API
+incompatibilities; NyaTerm uses the standalone backend above.

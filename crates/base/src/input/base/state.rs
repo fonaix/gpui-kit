@@ -6854,9 +6854,8 @@ mod tests {
     fn temporary_readonly_keeps_editor_history_only_when_requested(cx: &mut TestAppContext) {
         use crate::input::EditorState;
         cx.update(crate::init);
-        let (editor, cx) = cx.add_window_view(|window, cx| {
-            EditorState::new(window, cx).retain_readonly_history()
-        });
+        let (editor, cx) =
+            cx.add_window_view(|window, cx| EditorState::new(window, cx).retain_readonly_history());
         editor.update_in(cx, |editor, window, cx| {
             editor.insert("edit", window, cx);
             editor.set_readonly(true, cx);
