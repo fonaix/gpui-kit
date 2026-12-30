@@ -7,14 +7,14 @@ use crate::scroll::ScrollableElement;
 use crate::window_border::{popup_must_avoid_shadow, window_frame_bounds};
 use crate::{ActiveTheme, ElementExt, Icon, IconName, Sizable as _, h_flex, v_flex};
 use crate::{Side, Size, kbd::Kbd};
+use gpui::NativeOverlayInput;
 use gpui::{
     Action, Anchor, AnyElement, App, AppContext, AvailableSpace, Bounds, Context, DismissEvent,
-    Edges, Entity, EventEmitter, FocusHandle, Focusable, Half as _, InteractiveElement, IntoElement,
-    KeyBinding, ParentElement, Pixels, Render, Role, ScrollHandle, SharedString,
+    Edges, Entity, EventEmitter, FocusHandle, Focusable, Half as _, InteractiveElement,
+    IntoElement, KeyBinding, ParentElement, Pixels, Render, Role, ScrollHandle, SharedString,
     StatefulInteractiveElement, Styled, WeakEntity, Window, anchored, canvas, deferred, div,
     native_overlay, prelude::FluentBuilder, px, rems,
 };
-use gpui::NativeOverlayInput;
 use gpui::{ClickEvent, KeyDownEvent, MouseDownEvent, OwnedMenuItem, Point, Subscription, Task};
 use gpui_base::{
     Align, LayoutDirection, LogicalStyledExt as _, Placement, Positioner, TestSupportExt as _,

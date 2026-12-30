@@ -192,3 +192,9 @@ revision with NyaTerm to avoid duplicate `links = "gpui"` packages.
 
 Validated with the NyaTerm GPUI platform tests and application `cargo check`
 after updating the lockfile.
+
+## Fork import formatting (PR #3)
+
+Normalize the existing plot, text-state and popup-menu imports with rustfmt
+so the workspace formatting check can validate the page-scroll patch. This
+commit changes formatting only. Validated with `cargo fmt --all -- --check`.
