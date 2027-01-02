@@ -2,6 +2,7 @@ use crate::ThemeStyled as _;
 use crate::actions::{Cancel, Confirm, SelectDown, SelectFirst, SelectLast, SelectUp};
 use crate::actions::{SelectLeft, SelectRight};
 use crate::beyond_window::{ExtendBeyondWindow as _, extends_beyond_window, popup_room_height};
+use crate::menu::SubmenuAim;
 use crate::menu::menu_item::MenuItemElement;
 use crate::scroll::ScrollableElement;
 use crate::window_border::{popup_must_avoid_shadow, window_frame_bounds};
@@ -1752,6 +1753,7 @@ impl PopupMenu {
         ix: usize,
         item: &PopupMenuItem,
         options: RenderOptions,
+        aim: &SubmenuAim,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> MenuItemElement {
@@ -1782,42 +1784,34 @@ impl PopupMenu {
             .rounded(radius)
             .items_center()
             .selected(selected)
-            .on_hover(cx.listener(move |this, hovered, window, cx| {
-                // A disabled row is not an interaction target: selecting it
-                // would open its submenu and let the arrow keys enter it.
-                if *hovered && clickable {
-                    // Pointing elsewhere closes the open submenu; take back
-                    // the focus the keyboard may have moved into it.
-                    if this.selected_index != Some(ix)
-                        && this.active_submenu().is_some_and(|submenu| {
-                            submenu.focus_handle(cx).contains_focused(window, cx)
-                        })
+            .on_hover(aim.on_hover(
+                ix,
+                cx.listener(move |this, hovered, window, cx| {
+                    let next = if *hovered {
+                        // Disabled rows must never open a child or accept Enter.
+                        clickable.then_some(ix)
+                    } else if !is_submenu
+                        && this.selected_index == Some(ix)
+                        && !window.last_input_was_keyboard()
                     {
-                        this.focus_handle.focus(window, cx);
+                        None
+                    } else {
+                        // Keep a submenu open while crossing the gutter. Keyboard
+                        // input also ends hover, but must retain its selection.
+                        return;
+                    };
+                    if this.selected_index == next {
+                        return;
                     }
-                    this.selected_index = Some(ix);
-                } else if *hovered {
-                    // Pointing at a row that cannot be chosen leaves no row
-                    // selected, so Enter cannot activate a row the pointer
-                    // has left.
                     if this.active_submenu().is_some_and(|submenu| {
                         submenu.focus_handle(cx).contains_focused(window, cx)
                     }) {
                         this.focus_handle.focus(window, cx);
                     }
-                    this.selected_index = None;
-                } else if !is_submenu
-                    && this.selected_index == Some(ix)
-                    // A key press ends hover under a still pointer; keep the
-                    // highlight so the next arrow key moves on from this item.
-                    && !window.last_input_was_keyboard()
-                {
-                    // TODO: Better handle the submenu unselection when hover out
-                    this.selected_index = None;
-                }
-
-                cx.notify();
-            }))
+                    this.selected_index = next;
+                    cx.notify();
+                }),
+            ))
             .when_some(item.a11y_label(), |this, label| this.aria_label(label))
             .checked(
                 (item.is_checked() || self.checkable.contains(&ix)).then(|| item.is_checked()),
@@ -2053,17 +2047,23 @@ impl PopupMenu {
                 )
                 .when(selected, |this| {
                     let menu = menu.clone();
+                    let panel = aim.panel();
                     let priority = gpui_base::layer_priority(self.priority + 1);
                     let present_above_native = self.present_above_native;
                     let (corner, anchor) = submenu_attachment(LayoutDirection::global(cx).is_rtl());
                     // Built once the item is placed and attached to it, with no
                     // offset: a platform that places popups itself flips it
                     // around the item, onto the menu's other side.
-                    this.child(
+                    this.child(aim.trigger()).child(
                         canvas(
                             move |item, window, cx| {
                                 let target = submenu_target(item, window.rem_size());
-                                let menu = div().id("submenu").test_support().occlude().child(menu);
+                                let menu = div()
+                                    .id("submenu")
+                                    .test_support()
+                                    .occlude()
+                                    .child(menu)
+                                    .child(panel);
                                 let avoid_shadow =
                                     popup_must_avoid_shadow(extends_beyond_window(cx), window);
                                 let submenu = if avoid_shadow {
@@ -2264,6 +2264,10 @@ impl Render for PopupMenu {
             cx.theme().radius.min(px(8.)),
             self.effective_appearance(cx),
         );
+        let aim = self
+            .active_submenu()
+            .map(|child| SubmenuAim::new(("popup-aim", child.entity_id()), window, cx))
+            .unwrap_or_default();
         let options = RenderOptions {
             has_left_icon,
             check_side: self.check_side,
@@ -2319,7 +2323,7 @@ impl Render for PopupMenu {
                                 if is_menu_item {
                                     position += 1;
                                 }
-                                self.render_item(ix, item, options, window, cx)
+                                self.render_item(ix, item, options, &aim, window, cx)
                                     // Overflowing rows scroll, not shrink.
                                     .flex_shrink_0()
                                     .when(is_menu_item, |this| {

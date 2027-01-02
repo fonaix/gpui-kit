@@ -178,11 +178,9 @@ impl RenderOnce for MenuItemElement {
                         cx.theme().accent_foreground,
                     )
                 };
-                // Not `group_hover` on the item's own group: GPUI styles an
-                // element before registering its group, and that fallback keeps
-                // the pointer's item lit after a key moves the highlight away.
+                // Selection follows the pointer unless it is crossing this
+                // row on the way to a submenu. Keep a single highlight.
                 this.when(self.danger, |this| this.text_color(cx.theme().danger))
-                    .hover(|this| this.bg(highlight_bg).text_color(highlight_fg))
                     .when(self.selected, |this| {
                         this.bg(highlight_bg).text_color(highlight_fg)
                     })

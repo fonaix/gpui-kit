@@ -228,3 +228,20 @@ so mixing 0.49 and 0.51 prevents the standalone Shell build. Preserve the
 custom href resolver that rejects filesystem references before rendering.
 Validated with `cargo check -p gpui-shell --no-default-features --features
 gpui-pre,quickjs,components` on Linux x86_64 (existing deprecation warnings).
+
+## Diagonal submenu navigation
+
+NyaTerm's View menu has adjacent triggers and a long theme list. Selecting
+each row on pointer entry replaced the list before a diagonal path could
+reach it. PopupMenu now shares SubmenuAim with application-owned menus.
+Each open level measures the actual trigger and child, including flipped
+placement. A sibling waits only while the pointer approaches the child.
+Stopping for 300 ms or changing direction resolves the pending hover.
+Clicks and keyboard navigation bypass the delay.
+
+Validated on Linux with the standalone backend using
+`cargo test --locked -p gpui-kit --features test-support --test submenu_aim`,
+workspace rustfmt and Clippy for the component library and Kit integration
+test (existing deprecation warnings). The tests exercise both routes,
+left and upward placement, pixel steps, dwell, reversal, leaving a row,
+clicks and keyboard navigation.
